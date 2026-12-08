@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$A(0)=1,\\qquad A'(x)=\\bigl(A(xA'(x))\\bigr)^2.$$",
+      "id": "normalized-equation",
+      "lean_fragment": "constantCoeff A = 1 ∧\n    derivative (R := ℚ) A = (A.subst (X * derivative (R := ℚ) A)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the unique formal power series satisfying",
+      "id": "unique-normalized-series",
+      "lean_fragment": "∃! A : PowerSeries ℚ, hannaA232686IsGF A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=n!\\,[x^n]A(x)\\qquad(n\\in\\mathbb{N}).$$",
+      "id": "integer-egf-coefficients",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n        (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectures that $a(n)\\equiv 0\\pmod{2}$ for every $n\\ge 2$.",
+      "id": "parity-from-index-two",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → (2 : ℤ) ∣ a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d01b98e728eb8dab69cb1ed30c1e0d46d4fe90e6",
+  "reading": {
+    "en": {
+      "contribution": "The target states the unique normalized rational formal solution, identifies all of its factorial-normalized coefficients with integers, and asks for divisibility by two from index two.",
+      "credit": "Paul D. Hanna proposed the conjecture in OEIS A232686 revision 3 on December 3, 2013. TrureTuring contributors proved the integrality and parity assertions at revision 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Paul D. Hanna recorded arithmetic patterns in the integer exponential coefficients of the derivative-substitution equation. The first conjecture specifies the full parity tail.",
+      "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the unique formal power series satisfying\n$$A(0)=1,\\qquad A'(x)=\\bigl(A(xA'(x))\\bigr)^2.$$\nDefine the exponential generating function coefficients by\n$$a(n)=n!\\,[x^n]A(x)\\qquad(n\\in\\mathbb{N}).$$\nHanna conjectures that $a(n)\\equiv 0\\pmod{2}$ for every $n\\ge 2$.",
+      "title": "Hanna’s parity conjecture for OEIS A232686"
+    },
+    "zh": {
+      "contribution": "目标刻画唯一的正规化有理形式幂级数解，将每项阶乘归一化系数识别为整数，并断言从下标 2 起每项都能被 2 整除。",
+      "credit": "Paul D. Hanna 于 2013 年 12 月 3 日在 OEIS A232686 第 3 版提出猜想。TrureTuring 贡献者在固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 中证明了整数性和奇偶性断言。",
+      "motivation": "Paul D. Hanna 在这条导数代入方程的整数指数生成系数中记录了若干同余规律。首条猜想给出了完整的奇偶性尾段。",
+      "statement": "设 $A(x)\\in\\mathbb{Q}[[x]]$ 是满足下列条件的唯一形式幂级数。\n$$A(0)=1,\\qquad A'(x)=\\bigl(A(xA'(x))\\bigr)^2.$$\n定义指数生成函数的系数\n$$a(n)=n!\\,[x^n]A(x)\\qquad(n\\in\\mathbb{N}).$$\nHanna 猜想，对每个 $n\\ge 2$，都有 $a(n)\\equiv 0\\pmod{2}$。",
+      "title": "Hanna 关于 OEIS A232686 的奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-093013-245D-hefg-a232686-mod-2",
+  "review_scope": {
+    "boundary_cases": "The zero constant term of X A' permits substitution. The first two exponential coefficients are 1 and 1, and parity starts at index 2.",
+    "correspondence": {
+      "conclusion": "The factorial-normalized coefficients are integers, and 2 divides a(n) for every n≥2.",
+      "correspondence": "Formal derivative, substitution and coefficient extraction implement the OEIS equation and E.g.f. convention. The unique-existence conjunct verifies that the specified series is well defined.",
+      "definitions": "The %N equation has the square outside the substitution. The %e expansion fixes A(0)=1 and shows a(n)=n![x^n]A(x). The %O offset starts at zero.",
+      "hypotheses": "A is a rational formal power series with constant term one, satisfying the displayed derivative-substitution equation.",
+      "reviewer": "site-review-TEzSL5IqqeNZvcSz8vdA7z7owvyqJvd7uYGMLlwyISI",
+      "scope": "First %C congruence only. Revision 16 separately lists the modulo 4, modulo 8, general powers-of-two, and exact even-index residue assertions.",
+      "source_statement": "Paul D. Hanna, OEIS A232686 revision 16, first congruence under %C CONJECTURES. The literal statement is a(n) == 0 (mod 2) for n>=2."
+    },
+    "dependencies": "OEIS A232686 revisions 3 and 16, Mathlib v4.35.0, and the pinned TrureTuring declarations HannaA232686Congruences.result and PowerSeriesNormalizedContraction.exists_unique_fixed.",
+    "domains": "Rational formal power series in one variable, integer exponential coefficients, and natural indices starting at zero.",
+    "nonvacuity": "The coefficient contraction constructs the normalized series and gives uniqueness. The upstream theorem applies to its integer exponential coefficients at every index.",
+    "preparer": "site-publication-d01b98e728eb8dab69cb1ed30c1e0d46d4fe90e6",
+    "reviewer": "site-review-TEzSL5IqqeNZvcSz8vdA7z7owvyqJvd7uYGMLlwyISI",
+    "source_sha256": "2d5977ea2c97c2010479922f13f154b384e7cb6090707e9da1402782ba6797d9",
+    "target_digest": "0df59a7319ea22b4705b92f5fe540ca64d049d34f6e41cb17da704c6c1fb3e6d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A232686, revision 16, first assertion under %C “CONJECTURES.”: “a(n) == 0 (mod 2) for n>=2.” The defining equation is in %N, the constant term 1 in the first E.g.f. example in %e, and the starting index 0 in %O.",
+    "path": "README.md",
+    "prior_credit": "At the cited commit, TrureTuring’s HannaA232686Congruences.result proves all-index integrality and the parity assertion for normalized rational formal solutions. The Lean4Human proof also uses TrureTuring’s normalized fixed-point theorem to prove that the source equation has a unique normalized solution.",
+    "revision": "d01b98e728eb8dab69cb1ed30c1e0d46d4fe90e6",
+    "sha256": "2d5977ea2c97c2010479922f13f154b384e7cb6090707e9da1402782ba6797d9"
+  },
+  "source_digest": "2d5977ea2c97c2010479922f13f154b384e7cb6090707e9da1402782ba6797d9",
+  "sources": {
+    "README.md": {
+      "sha256": "2d5977ea2c97c2010479922f13f154b384e7cb6090707e9da1402782ba6797d9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\n\nopen PowerSeries\n\ndef hannaA232686IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 1 ∧\n    derivative (R := ℚ) A = (A.subst (X * derivative (R := ℚ) A)) ^ 2\n\ndef wishpool_target_prop : Prop :=\n  (∃! A : PowerSeries ℚ, hannaA232686IsGF A) ∧\n    ∀ A : PowerSeries ℚ, hannaA232686IsGF A →\n      ∃ a : ℕ → ℤ,\n        (∀ n : ℕ, (n.factorial : ℚ) * coeff n A = (a n : ℚ)) ∧\n          ∀ n : ℕ, 2 ≤ n → (2 : ℤ) ∣ a n\n",
+    "state": "preparing",
+    "target_digest": "0df59a7319ea22b4705b92f5fe540ca64d049d34f6e41cb17da704c6c1fb3e6d"
+  },
+  "target_id": "proposition"
+}
