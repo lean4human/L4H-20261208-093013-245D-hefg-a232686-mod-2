@@ -24,6 +24,30 @@
           "value": "将系数按阶乘缩放后，函数方程递推确定一个整数数列。该猜想刻画了数列的所有奇数项，只有起始两项为奇数。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero constant term of X A' permits substitution. The first two exponential coefficients are 1 and 1, and parity starts at index 2.",
+        "correspondence": {
+          "conclusion": "The factorial-normalized coefficients are integers, and 2 divides a(n) for every n≥2.",
+          "correspondence": "Formal derivative, substitution and coefficient extraction implement the OEIS equation and E.g.f. convention. The unique-existence conjunct verifies that the specified series is well defined.",
+          "definitions": "The %N equation has the square outside the substitution. The %e expansion fixes A(0)=1 and shows a(n)=n![x^n]A(x). The %O offset starts at zero.",
+          "hypotheses": "A is a rational formal power series with constant term one, satisfying the displayed derivative-substitution equation.",
+          "reviewer": "site-review-TEzSL5IqqeNZvcSz8vdA7z7owvyqJvd7uYGMLlwyISI",
+          "scope": "First %C congruence only. Revision 16 separately lists the modulo 4, modulo 8, general powers-of-two, and exact even-index residue assertions.",
+          "source_statement": "Paul D. Hanna, OEIS A232686 revision 16, first congruence under %C CONJECTURES. The literal statement is a(n) == 0 (mod 2) for n>=2."
+        },
+        "dependencies": "OEIS A232686 revisions 3 and 16, Mathlib v4.35.0, and the pinned TrureTuring declarations HannaA232686Congruences.result and PowerSeriesNormalizedContraction.exists_unique_fixed.",
+        "domains": "Rational formal power series in one variable, integer exponential coefficients, and natural indices starting at zero.",
+        "evidence": {
+          "audit_sha256": "d85de657476de6861d1389ac201e6ad24e7166225d2e9a03348b4956aa6e031f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "07231959802464b2292b3a3f829c98e96b245e7ae62bda67aaaf0e328b3418f1"
+        },
+        "nonvacuity": "The coefficient contraction constructs the normalized series and gives uniqueness. The upstream theorem applies to its integer exponential coefficients at every index.",
+        "preparer": "site-publication-d01b98e728eb8dab69cb1ed30c1e0d46d4fe90e6",
+        "reviewer": "site-review-TEzSL5IqqeNZvcSz8vdA7z7owvyqJvd7uYGMLlwyISI",
+        "source_sha256": "2d5977ea2c97c2010479922f13f154b384e7cb6090707e9da1402782ba6797d9",
+        "target_digest": "0df59a7319ea22b4705b92f5fe540ca64d049d34f6e41cb17da704c6c1fb3e6d"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "d01b98e728eb8dab69cb1ed30c1e0d46d4fe90e6",
         "sha256": "2d5977ea2c97c2010479922f13f154b384e7cb6090707e9da1402782ba6797d9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0df59a7319ea22b4705b92f5fe540ca64d049d34f6e41cb17da704c6c1fb3e6d"
     }
   }
